@@ -62,3 +62,18 @@ audit_tbl <- tibble(
 
 print(audit_tbl)
 
+#boxplot1 for raw age
+age_box_df <- raw %>%
+  filter(!is.na(Age))
+
+p_age_box <- ggplot(age_box_df, aes(x = "", y = Age)) +
+  geom_boxplot(fill = "#1F7A8C", alpha = 0.75, outlier.color = "#E76F51", outlier.size = 1.8) +
+  geom_hline(yintercept = c(18, 100), linetype = "dashed", color = "#B23A48") +
+  labs(
+    title = "Raw Age boxplot highlights outliers",
+    subtitle = "Points beyond whiskers show extreme/invalid values before cleaning",
+    x = NULL,
+    y = "Age (Raw)"
+  ) +
+  theme_minimal(base_size = 12)
+print(p_age_box)
