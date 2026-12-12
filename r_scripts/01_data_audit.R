@@ -77,3 +77,24 @@ p_age_box <- ggplot(age_box_df, aes(x = "", y = Age)) +
   ) +
   theme_minimal(base_size = 12)
 print(p_age_box)
+
+
+#scatterplot1 for Customer_Service_Calls
+calls_plot_df <- raw %>%
+  mutate(Row_Index = row_number()) %>%
+  filter(!is.na(Customer_Service_Calls))
+
+p_calls_issues <- ggplot(calls_plot_df, aes(x = Row_Index, y = Customer_Service_Calls)) +
+  geom_point(alpha = 0.45, size = 1.85, color = "darkblue") +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "red", linewidth = 1.0) +
+  scale_y_continuous(labels = scales::comma) +
+  labs(
+    title = "Customer_Service_Calls shows negative and extreme values before cleaning",
+    subtitle = "Scatterplot across raw records highlights impossible negative calls",
+    x = "Row Index (Raw Dataset)",
+    y = "Customer_Service_Calls (Raw)"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(plot.title = element_text(face = "bold"))
+
+print(p_calls_issues)
