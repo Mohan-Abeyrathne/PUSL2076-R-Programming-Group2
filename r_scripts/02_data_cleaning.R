@@ -76,3 +76,47 @@ clean_df <- staged_df %>%
   )
 
 saveRDS(clean_df, "data/processed_data/01_clean_data.rds")
+
+
+#check cleaned data
+cleaning_summary_tbl <- tibble(
+  Metric = c(
+    "Raw dataset rows",
+    "Rows after exact deduplication",
+    "Exact duplicate rows removed",
+    "Final cleaned rows",
+    "Final cleaned columns",
+    "Age_Invalid_Flag count (before cleaning)",
+    "Calls_Invalid_Flag count (before cleaning)",
+    "Spend_Invalid_Flag count (before cleaning)",
+    "Login_Invalid_Flag count (before cleaning)",
+    "Total remaining NAs in cleaned dataset",
+    "Churn = No count",
+    "Churn = Yes count"
+  ),
+  Value = c(
+    nrow(raw_df),
+    nrow(dedup_df),
+    nrow(raw_df) - nrow(dedup_df),
+    nrow(clean_df),
+    ncol(clean_df),
+    sum(staged_df$Age_Invalid_Flag, na.rm = TRUE),
+    sum(staged_df$Calls_Invalid_Flag, na.rm = TRUE),
+    sum(staged_df$Spend_Invalid_Flag, na.rm = TRUE),
+    sum(staged_df$Login_Invalid_Flag, na.rm = TRUE),
+    sum(is.na(clean_df)),
+    sum(clean_df$Churn == "No", na.rm = TRUE),
+    sum(clean_df$Churn == "Yes", na.rm = TRUE)
+  )
+)
+
+cleaning_summary_tbl
+
+write_csv(cleaning_summary_tbl, "outputs/tables/02_data_cleaning_summary.csv")
+
+
+before_cleaning <- read_csv("outputs/tables/01_data_quality_audit.csv", show_col_types = FALSE)
+summary_tbl <- read_csv("outputs/tables/02_data_cleaning_summary.csv", show_col_types = FALSE)
+
+view(summary_tbl)
+view(before_cleaning)

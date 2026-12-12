@@ -1,0 +1,13 @@
+Metric,Value
+Raw dataset rows,10300
+Rows after exact deduplication,10000
+Exact duplicate rows removed,300
+Final cleaned rows,10000
+Final cleaned columns,14
+Age_Invalid_Flag count (before cleaning),1509
+Calls_Invalid_Flag count (before cleaning),50
+Spend_Invalid_Flag count (before cleaning),559
+Login_Invalid_Flag count (before cleaning),0
+Total remaining NAs in cleaned dataset,0
+Churn = No count,2366
+Churn = Yes count,7634
