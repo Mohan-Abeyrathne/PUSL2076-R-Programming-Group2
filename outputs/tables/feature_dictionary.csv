@@ -1,0 +1,7 @@
+"Feature","Description","Purpose","Type"
+"Age_Group","Customer age categories","Identify age-based customer segments","Categorical"
+"Inactivity_Level","Customer inactivity categories","Identify differences in customer engagement","Categorical"
+"Support_Frequency","Customer support usage categories","Identify patterns in support usage","Categorical"
+"Log_Monthly_Spend","Log transformation of monthly spending","Reduce the influence of high spending values","Numeric"
+"Inactivity_Support_Interaction","Interaction between inactivity and support calls","Capture combined inactivity and support behaviour","Numeric"
+"Adjusted_Spend_Per_Call","Monthly spending divided by support calls plus one","Compare spending relative to support usage","Numeric"
