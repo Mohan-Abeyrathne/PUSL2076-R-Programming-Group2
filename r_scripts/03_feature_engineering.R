@@ -1,19 +1,12 @@
+
 # M3 - Feature Engineering
 # E-Commerce Customer Churn Analysis
 
-
+# Load cleaned dataset
 df <- readRDS("data/processed_data/01_clean_data.rds")
-
-set.seed(2026)
-
-
-
-
-
 
 
 # Feature Engineering
-
 
 # 1. Age Group
 df$Age_Group <- cut(
@@ -50,7 +43,8 @@ df$Inactivity_Support_Interaction <-
 df$Adjusted_Spend_Per_Call <-
   df$Monthly_Spend / (df$Customer_Service_Calls + 1)
 
-# Validate engineered features
+
+# Check engineered dataset
 print(dim(df))
 print(colSums(is.na(df)))
 
@@ -61,14 +55,12 @@ stopifnot(!anyNA(df))
 cat("Feature engineering completed successfully.\n")
 
 
-
-
-
-# Remove customer identification
+# Remove customer identification from predictors
 features_data <- df
 features_data$Customer_ID <- NULL
 
-# Stratified train-test split
+
+# Stratified 80/20 train-test split
 set.seed(2026)
 
 train_index <- unlist(lapply(
@@ -76,47 +68,54 @@ train_index <- unlist(lapply(
   function(x) sample(x, size = round(length(x) * 0.8))
 ))
 
-train_data <- features_data[train_index, ]
-test_data <- features_data[-train_index, ]
+test_index <- setdiff(
+  seq_len(nrow(features_data)),
+  train_index
+)
 
-# Validate the split
+train_data <- features_data[train_index, ]
+test_data <- features_data[test_index, ]
+
+# Check dataset sizes
 stopifnot(nrow(train_data) == 8000)
 stopifnot(nrow(test_data) == 2000)
 
 cat("Training rows:", nrow(train_data), "\n")
 cat("Testing rows:", nrow(test_data), "\n")
 
+# Check churn distribution
 print(table(train_data$Churn))
 print(table(test_data$Churn))
 
 
+# Data Scaling
 
-
-
-
-
-# Identify numerical columns
+# Select numerical predictors
 numeric_cols <- names(train_data)[
   sapply(train_data, is.numeric)
 ]
 
-# Calculate scaling parameters using training data
+numeric_cols <- setdiff(numeric_cols, "Churn")
+
+# Calculate mean and standard deviation from training data
 train_mean <- sapply(train_data[numeric_cols], mean)
 train_sd <- sapply(train_data[numeric_cols], sd)
 
 # Prevent division by zero
 train_sd[train_sd == 0] <- 1
 
-# Create scaled datasets
+# Keep original datasets unchanged
 train_scaled <- train_data
 test_scaled <- test_data
 
+# Scale training dataset
 train_scaled[numeric_cols] <- scale(
   train_data[numeric_cols],
   center = train_mean,
   scale = train_sd
 )
 
+# Scale testing dataset using training parameters
 test_scaled[numeric_cols] <- scale(
   test_data[numeric_cols],
   center = train_mean,
@@ -126,37 +125,8 @@ test_scaled[numeric_cols] <- scale(
 cat("Data scaling completed successfully.\n")
 
 
+# Feature Dictionary
 
-
-
-
-# Save processed datasets
-saveRDS(features_data,
-        "data/processed_data/features_data.rds")
-
-saveRDS(train_data,
-        "data/processed_data/train.rds")
-
-saveRDS(test_data,
-        "data/processed_data/test.rds")
-
-# Save scaled datasets for distance-based models
-saveRDS(train_scaled,
-        "data/processed_data/train_scaled.rds")
-
-saveRDS(test_scaled,
-        "data/processed_data/test_scaled.rds")
-
-cat("Datasets saved successfully.\n")
-
-
-
-
-
-
-
-
-# Create feature dictionary
 feature_dictionary <- data.frame(
   Feature = c(
     "Age_Group",
@@ -173,7 +143,16 @@ feature_dictionary <- data.frame(
     "Customer support usage categories",
     "Log transformation of monthly spending",
     "Interaction between inactivity and support calls",
-    "Monthly spending divided by support calls plus one"
+    "Monthly spending adjusted by support calls"
+  ),
+  
+  Calculation = c(
+    "18-29, 30-44, 45-59, 60+ years",
+    "0-30, 31-90, 91+ days",
+    "0, 1-2, 3+ calls",
+    "log(1 + Monthly_Spend)",
+    "Days_Since_Last_Login * Customer_Service_Calls",
+    "Monthly_Spend / (Customer_Service_Calls + 1)"
   ),
   
   Purpose = c(
@@ -195,6 +174,78 @@ feature_dictionary <- data.frame(
   )
 )
 
+
+# Final Validation
+
+# Check dataset dimensions
+stopifnot(nrow(features_data) == 10000)
+stopifnot(ncol(features_data) == 19)
+stopifnot(nrow(train_data) == 8000)
+stopifnot(nrow(test_data) == 2000)
+
+# Check missing values
+stopifnot(!anyNA(train_scaled))
+stopifnot(!anyNA(test_scaled))
+
+# Confirm Customer_ID is excluded
+stopifnot(!"Customer_ID" %in% names(train_data))
+stopifnot(!"Customer_ID" %in% names(test_data))
+
+# Check unique customers and train-test separation
+stopifnot(!anyDuplicated(df$Customer_ID))
+
+stopifnot(length(intersect(
+  df$Customer_ID[train_index],
+  df$Customer_ID[test_index]
+)) == 0)
+
+# Check for infinite numerical values
+stopifnot(all(is.finite(
+  as.matrix(train_scaled[numeric_cols])
+)))
+
+stopifnot(all(is.finite(
+  as.matrix(test_scaled[numeric_cols])
+)))
+
+# Confirm target variable remains unchanged
+stopifnot(identical(train_data$Churn, train_scaled$Churn))
+stopifnot(identical(test_data$Churn, test_scaled$Churn))
+
+cat("All validation checks passed.\n")
+
+
+# Save processed datasets
+
+saveRDS(
+  features_data,
+  "data/processed_data/features_data.rds"
+)
+
+saveRDS(
+  train_data,
+  "data/processed_data/train.rds"
+)
+
+saveRDS(
+  test_data,
+  "data/processed_data/test.rds"
+)
+
+saveRDS(
+  train_scaled,
+  "data/processed_data/train_scaled.rds"
+)
+
+saveRDS(
+  test_scaled,
+  "data/processed_data/test_scaled.rds"
+)
+
+cat("Datasets saved successfully.\n")
+
+
+# Save feature dictionary
 write.csv(
   feature_dictionary,
   "outputs/tables/feature_dictionary.csv",
@@ -202,13 +253,4 @@ write.csv(
 )
 
 cat("Feature dictionary saved successfully.\n")
-
-# Final validation
-stopifnot(!anyNA(train_scaled))
-stopifnot(!anyNA(test_scaled))
-stopifnot(!"Customer_ID" %in% names(train_data))
-stopifnot(!any(train_index %in%
-                 setdiff(seq_len(nrow(features_data)), train_index)))
-
-cat("M3 feature engineering validation completed.\n")
-
+cat("M3 feature engineering completed successfully.\n")
