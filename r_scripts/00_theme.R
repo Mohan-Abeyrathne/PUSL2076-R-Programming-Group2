@@ -1,7 +1,7 @@
 library(ggplot2)
 library(dplyr)
 
-palette_churn <- c(No = "#0072B2", Yes = "#661777")  # colour-blind safe
+palette_churn <- c(No = "#0072B2", Yes = "#661777")  
 
 theme_churn <- function(base_size = 11) {
   theme_minimal(base_size = base_size) +
