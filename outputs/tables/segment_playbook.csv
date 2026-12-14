@@ -1,5 +1,5 @@
 Cluster,Segment_Name,Customers,Pct_Base,Churn_Rate_Pct,Priority,Key_Trait,Recommended_Action
-3,Active Low-Spend,3062,30.6,87.8,Medium (Growth),Most recently active (42.1 days) & low support friction (1.19 calls),Cross-sell bundles and loyalty points to lift monthly spend
-4,Dormant Low-Spend,1929,19.3,86.5,Critical,Longest inactivity (138.4 days) & low spend ($48.96),Automated win-back email/SMS with time-limited reactivation discount
-2,High-Value VIP Spenders,2878,28.8,65.8,High (Revenue Protection),Highest monthly spend ($161.93) but slipping engagement (89.5 days),VIP concierge check-in and early-access perks before inactivity worsens
-1,High-Friction Support Seekers,2131,21.3,64.9,Critical,Very high support calls (3.80) & moderate inactivity (81.7 days),"Proactive support escalation, root-cause fix, and service recovery credit"
+4,Dormant Low-Spend,3069,30.7,87.8,Critical,Longest inactivity (138.4 days) & low spend ($48.96),Automated win-back email/SMS with time-limited reactivation discount
+1,High-Friction Support Seekers,1925,19.2,86.5,Critical,Very high support calls (3.80) & moderate inactivity (81.7 days),"Proactive support escalation, root-cause fix, and service recovery credit"
+3,Active Low-Spend,2877,28.8,65.8,Medium (Growth),Most recently active (42.1 days) & low support friction (1.19 calls),Cross-sell bundles and loyalty points to lift monthly spend
+2,High-Value VIP Spenders,2129,21.3,64.7,High (Revenue Protection),Highest monthly spend ($161.93) but slipping engagement (89.5 days),VIP concierge check-in and early-access perks before inactivity worsens

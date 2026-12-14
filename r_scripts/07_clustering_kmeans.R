@@ -1,4 +1,3 @@
-
 # 07_clustering_kmeans.R
 # M6: Unsupervised Customer Segmentation (K-Means) & Churn Validation
 
@@ -44,9 +43,9 @@ k_results <- data.frame(
 for (i in seq_along(k_values)) {
   k <- k_values[i]
   set.seed(2026)
-  km_tmp <- kmeans(X_scaled, centers = k, nstart = 25, iter.max = 50)
+  km_tmp <- kmeans(X_scaled, centers = k, nstart = 25, iter.max = 100, algorithm = "MacQueen")
   sil <- silhouette(km_tmp$cluster, dist_mat)
-
+  
   k_results$tot_withinss[i] <- km_tmp$tot.withinss
   k_results$avg_silhouette[i] <- mean(sil[, 3])
 }
@@ -57,7 +56,7 @@ print(k_results)
 # 4. Fit final K-Means model (adjust k_opt after inspecting elbow + silhouette)
 k_opt <- 4
 set.seed(2026)
-km_final <- kmeans(X_scaled, centers = k_opt, nstart = 25, iter.max = 50)
+km_final <- kmeans(X_scaled, centers = k_opt, nstart = 25, iter.max = 100, algorithm = "MacQueen")
 
 df_clustered <- df %>%
   mutate(Cluster = factor(km_final$cluster))
@@ -155,4 +154,3 @@ p_churn <- ggplot(cluster_profile, aes(x = reorder(Cluster, -Churn_Rate_Pct), y 
 ggsave("outputs/figures/kmeans_churn_by_cluster.png", p_churn, width = 7, height = 4.5, dpi = 300)
 
 message("07_clustering_kmeans. successfully.")
-
