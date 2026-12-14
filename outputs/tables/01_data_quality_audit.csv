@@ -1,0 +1,14 @@
+Issue,Count
+Exact duplicate rows,300
+Repeated Customer_IDs,300
+Missing Payment_Method (NA),725
+Blank Payment_Method strings,0
+Missing Age (NA),1033
+Age <= 0,30
+Age > 100,20
+Customer_Service_Calls < 0,52
+Monthly_Spend < 0,49
+Monthly_Spend == 0,1116
+Monthly_Spend > 1000,22
+Region inconsistent case,1001
+Subscription_Plan inconsistent case,1035
