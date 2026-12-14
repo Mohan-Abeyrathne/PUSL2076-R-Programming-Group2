@@ -29,6 +29,7 @@ num_cols <- c(
 
 # Independently scale numeric variables (z-score standardization)
 X_scaled <- scale(df[, num_cols])
+dist_mat <- dist(X_scaled)
 
 # Compute Euclidean distance matrix once for exact silhouette evaluation
 dist_mat <- dist(X_scaled)
@@ -43,8 +44,10 @@ k_results <- data.frame(
 
 for (i in seq_along(k_values)) {
   k <- k_values[i]
-  set.seed(2026)
-  km_tmp <- kmeans(X_scaled, centers = k, nstart = 25, iter.max = 50)
+
+  km_tmp <- kmeans(X_scaled, centers = k, nstart = 25,
+                   iter.max = 500, algorithm = "Lloyd")
+  
   sil <- silhouette(km_tmp$cluster, dist_mat)
 
   k_results$tot_withinss[i] <- km_tmp$tot.withinss
@@ -55,9 +58,9 @@ write_csv(k_results, "outputs/tables/kmeans_k_selection.csv")
 print(k_results)
 
 # 4. Fit final K-Means model (adjust k_opt after inspecting elbow + silhouette)
-k_opt <- 4
-set.seed(2026)
-km_final <- kmeans(X_scaled, centers = k_opt, nstart = 25, iter.max = 50)
+
+km_final <- kmeans(X_scaled, centers = k_opt, nstart = 25,
+                   iter.max = 500, algorithm = "Lloyd")
 
 df_clustered <- df %>%
   mutate(Cluster = factor(km_final$cluster))
