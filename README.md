@@ -191,9 +191,9 @@ for the PUSL2076 R Programming module.
 
 ## Contributors
 
-- Member 1 – [Name]
-- Member 2 – [Name]
-- Member 3 – [Name]
-- Member 4 – [Name]
-- Member 5 – [Name]
-- Member 6 – [Name]
+- Member 1 : 27109032 - Chandula De Silva 
+- Member 2 : 27109056 - Rathnayake Abeyrathne
+- Member 3 – 27109063 - Awishka Sripad 
+- Member 4 – 27109054 - Thasanda Subawikrama 
+- Member 5 – 27109042 - Thevindu Kalhara 
+- Member 6 – 27109046 - Chamath Perera 
