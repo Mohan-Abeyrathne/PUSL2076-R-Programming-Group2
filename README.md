@@ -193,7 +193,7 @@ for the PUSL2076 R Programming module.
 
 - Member 1 : 27109032 - Chandula De Silva 
 - Member 2 : 27109056 - Rathnayake Abeyrathne
-- Member 3 – 27109063 - Awishka Sripad 
-- Member 4 – 27109054 - Thasanda Subawikrama 
-- Member 5 – 27109042 - Thevindu Kalhara 
-- Member 6 – 27109046 - Chamath Perera 
+- Member 3 : 27109063 - Awishka Sripad 
+- Member 4 : 27109054 - Thasanda Subawikrama 
+- Member 5 : 27109042 - Thevindu Kalhara 
+- Member 6 : 27109046 - Chamath Perera 
