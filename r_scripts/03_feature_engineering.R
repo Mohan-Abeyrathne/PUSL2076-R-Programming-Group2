@@ -242,6 +242,25 @@ saveRDS(
   "data/processed_data/test_scaled.rds"
 )
 
+# Save customer IDs for KNN risk identification
+
+test_customer_ids <- df$Customer_ID[test_index]
+
+# Validate customer IDs
+stopifnot(
+  length(test_customer_ids) == nrow(test_data),
+  !anyNA(test_customer_ids),
+  !anyDuplicated(test_customer_ids)
+)
+
+# Save customer ID mapping
+saveRDS(
+  test_customer_ids,
+  "data/processed_data/test_customer_ids.rds"
+)
+
+cat("Test customer IDs saved successfully.\n")
+
 cat("Datasets saved successfully.\n")
 
 
